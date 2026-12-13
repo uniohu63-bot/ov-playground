@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>OV Playground — Language Test Bench</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#66738a;--line:#e3e8f0;--blue:#315ee8;--soft:#edf2ff;--code:#101827;--green:#13845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:66px;background:#ffffffeb;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em}.logo{height:34px;width:34px;border-radius:10px;background:#172b59;color:white;display:grid;place-items:center;font-size:12px;letter-spacing:0}.pill{border:1px solid var(--line);padding:6px 10px;border-radius:30px;color:var(--muted);font-size:11px}
+main{max-width:1240px;margin:0 auto;padding:42px 22px 70px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:27px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.055em;margin:10px 0}.lead{max-width:650px;color:var(--muted);margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+button,a.btn{font:650 12px inherit;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,a.btn:hover{border-color:#aab9d5;background:#f9fbff}.primary{background:var(--blue)!important;border-color:var(--blue)!important;color:white!important}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:17px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #1c31500a}.panel-head{height:51px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line)}.file{font:12px ui-monospace,monospace;color:#42516a}.dot{display:inline-block;width:8px;height:8px;background:#4d85ed;border-radius:50%;margin-right:8px}.editor{display:grid;grid-template-columns:44px 1fr;background:var(--code);min-height:430px}.lines{padding:18px 10px;color:#627089;text-align:right;white-space:pre;font:13px/1.85 ui-monospace,monospace;border-right:1px solid #263249;user-select:none;overflow:hidden}.editor textarea{width:100%;min-height:430px;resize:vertical;border:0;outline:0;background:transparent;color:#e7edf7;padding:18px;font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}.editor-foot{display:flex;justify-content:space-between;padding:10px 15px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.side{display:flex;flex-direction:column;gap:14px}.side .panel{padding:17px}.side h2,.section-title{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}.test{width:100%;text-align:left;display:block;margin:4px 0;padding:10px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}.test:hover,.test.active{background:var(--soft);border-color:#d9e3ff}.test b{display:block;font-size:12px}.test small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.note{color:var(--muted);font-size:12px;line-height:1.7}.note code,.expected code{font-family:ui-monospace,monospace;color:#315ee8}.expected{margin-top:16px;padding:17px;border:1px solid var(--line);border-radius:12px;background:#fff}.expected h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}.expected pre{margin:0;background:#f3f6fb;padding:13px;border-radius:8px;color:#1d345e;white-space:pre-wrap;font:12px/1.7 ui-monospace,monospace}.notice{margin-top:15px;border:1px solid #f0dfb8;background:#fffaf0;border-radius:10px;padding:12px 14px;color:#74561b;font-size:12px}.suite{margin-top:25px}.suite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.case{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}.case strong{font-size:13px}.case p{margin:5px 0 0;color:var(--muted);font-size:11px}.tag{display:inline-block;margin-top:10px;color:var(--green);font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+footer{text-align:center;color:#8792a5;font-size:11px;margin-top:42px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.hero{align-items:flex-start;flex-direction:column}.suite-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){header{padding:0 15px}main{padding:28px 14px 50px}.side{grid-template-columns:1fr}.suite-grid{grid-template-columns:1fr}.hero-actions{width:100%}.hero-actions>*{flex:1}.editor,.editor textarea{min-height:390px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">OV</div><span>OV PLAYGROUND</span></div><span class="pill">LANGUAGE TEST BENCH · v0.5.0</span></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Experimental language workspace</div><h1>Write. Inspect. Test.</h1><p class="lead">A focused browser workspace for exploring OV syntax and preparing test programs. Use the native Rust compiler for authoritative parsing and execution.</p></div><div class="hero-actions"><button id="copy">Copy source</button><button id="download" class="primary">Download .ov</button></div></section>
+<section class="layout">
+<div>
+<div class="panel"><div class="panel-head"><span class="file"><span class="dot"></span><span id="filename">quick_start.ov</span></span><span class="pill">OV SOURCE</span></div><div class="editor"><div class="lines" id="lines">1</div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="OV source editor">// OV Playground — quick start
+let values = [10, 20, 30];
+let total = values[1] + 17 % 5;
+print("Hello from OV");
+print(total);
+print(len(values));
+print(sqrt(81));</textarea></div><div class="editor-foot"><span id="count">6 lines · 0 chars</span><span>UTF-8 · .ov</span></div></div>
+<div class="expected"><h2>Expected output for selected example</h2><pre id="output">Hello from OV
+22
+3
+9</pre></div>
+<div class="notice"><b>Execution note:</b> This site does not execute OV in the browser. It does not emulate or replace the compiler. Run the downloaded source with <code>ovc run filename.ov</code> to verify real output.</div>
+</div>
+<aside class="side">
+<div class="panel"><h2>Test programs</h2>
+<button class="test active" data-name="quick_start.ov" data-output="Hello from OV&#10;22&#10;3&#10;9">// Quick start<small>Arrays, indexing, built-ins, arithmetic</small></button>
+<button class="test" data-name="math.ov" data-output="14&#10;2&#10;5.25">Arithmetic & precedence<small>Operators and parentheses</small></button>
+<button class="test" data-name="strings.ov" data-output="Hello OV&#10;string&#10;true">Strings & types<small>Concatenation, type(), booleans</small></button>
+<button class="test" data-name="arrays.ov" data-output="3&#10;20&#10;array">Arrays<small>Array literals, len(), indexing</small></button>
+<button class="test" data-name="builtins.ov" data-output="7&#10;3&#10;4&#10;16">Standard built-ins<small>sqrt(), abs(), min(), max()</small></button>
+<button class="test" data-name="module_main.ov" data-output="42">Local module import<small>Requires greeting.ov beside main file</small></button>
+</div>
+<div class="panel"><h2>Run with native compiler</h2><p class="note">Build OV from its repository, then run one of these commands in the project directory.</p><p class="note"><code>cargo build --release</code><br><code>ovc check examples/main.ov</code><br><code>ovc run examples/main.ov</code><br><code>ovc bytecode examples/main.ov</code></p><a class="btn" href="https://github.com/uniohu63-bot/ov-lang" target="_blank" rel="noreferrer">Open OV source repository ↗</a></div>
+<div class="panel"><h2>Supported today</h2><p class="note">Numbers, strings, booleans, variables, arrays, zero-based indexing, arithmetic, modulo, built-ins and local <code>.ov</code> imports. Function declarations and control flow are not implemented.</p></div>
+</aside>
+</section>
+<section class="suite"><h2 class="section-title">Coverage map</h2><div class="suite-grid">
+<div class="case"><strong>Expressions</strong><p>Numeric literals, unary minus, precedence, parentheses and modulo.</p><span class="tag">Implemented</span></div>
+<div class="case"><strong>Values</strong><p>Numbers, strings, booleans and string concatenation.</p><span class="tag">Implemented</span></div>
+<div class="case"><strong>Collections</strong><p>Array literals, indexing, length and bounds checking.</p><span class="tag">Implemented</span></div>
+<div class="case"><strong>Built-ins</strong><p>len, str, type, number, abs, sqrt, floor, ceil, round, min, max.</p><span class="tag">Implemented</span></div>
+<div class="case"><strong>Modules</strong><p>Relative local imports, duplicate import handling and cycle protection.</p><span class="tag">Implemented</span></div>
+<div class="case"><strong>Diagnostics</strong><p>Undefined names, invalid syntax, type mismatch and zero division errors.</p><span class="tag">Implemented</span></div>
+</div></section>
+<footer>OV is experimental software. Native compiler output is the source of truth.</footer>
+</main>
+<script>
+const editor=document.getElementById('source'),lines=document.getElementById('lines'),count=document.getElementById('count'),filename=document.getElementById('filename');
+function update(){const n=editor.value.split('\n').length;lines.textContent=Array.from({length:n},(_,i)=>i+1).join('\n');count.textContent=n+' lines · '+editor.value.length+' chars'}
+editor.addEventListener('input',update);editor.addEventListener('scroll',()=>{lines.scrollTop=editor.scrollTop});
+const examples={
+'quick_start.ov':{code:'// OV Playground — quick start\nlet values = [10, 20, 30];\nlet total = values[1] + 17 % 5;\nprint("Hello from OV");\nprint(total);\nprint(len(values));\nprint(sqrt(81));',out:'Hello from OV\n22\n3\n9'},
+'math.ov':{code:'print(2 + 3 * 4);\nprint(17 % 5);\nprint((10 + 11) / 4);',out:'14\n2\n5.25'},
+'strings.ov':{code:'let first = "Hello ";\nlet second = "OV";\nprint(first + second);\nprint(type(first));\nprint(true);',out:'Hello OV\nstring\ntrue'},
+'arrays.ov':{code:'let values = [10, 20, 30];\nprint(len(values));\nprint(values[1]);\nprint(type(values));',out:'3\n20\narray'},
+'builtins.ov':{code:'print(sqrt(49));\nprint(abs(-3));\nprint(min(4, 9));\nprint(max(4, 16));',out:'7\n3\n4\n16'},
+'module_main.ov':{code:'// Keep greeting.ov in the same directory.\nimport "greeting.ov";\nlet answer = 6 * 7;\nprint(answer);',out:'42'}
+};
+document.querySelectorAll('.test').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.test').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const name=btn.dataset.name;const item=examples[name];filename.textContent=name;editor.value=item.code;document.getElementById('output').textContent=item.out;update()}));
+document.getElementById('copy').addEventListener('click',async()=>{const b=document.getElementById('copy');try{await navigator.clipboard.writeText(editor.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy source',1200)}catch(e){b.textContent='Copy unavailable'}});
+document.getElementById('download').addEventListener('click',()=>{const blob=new Blob([editor.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename.textContent.endsWith('.ov')?filename.textContent:'main.ov';a.click();URL.revokeObjectURL(url)});
+update();
+</script>
+</body></html>
